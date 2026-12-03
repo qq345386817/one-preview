@@ -9,11 +9,32 @@
   const printButton = document.getElementById("print-report");
   const importButton = document.getElementById("import-markdown");
   const fileName = document.getElementById("markdown-file-name");
+  const feedback = status.closest(".tool-feedback");
+  const preview = document.getElementById("report-preview");
+  const stale = document.createElement("span");
+  stale.hidden = true;
+  stale.dataset.previewStale = "";
+  stale.textContent = words.changed;
+  preview.querySelector(".preview-bar").append(stale);
+  const clearImages = document.getElementById("clear-images");
+  function showStatus(state, message) {
+    feedback.dataset.state = state;
+    status.textContent = message;
+  }
+  function setStale(value) {
+    const hasStalePreview = value && !!lastResult;
+    preview.toggleAttribute("data-stale", hasStalePreview);
+    stale.hidden = !hasStalePreview;
+  }
   let assets = {}, revision = 0, renderedRevision = -1, busy = false, lastResult;
-  let readingFile = false, importID = 0, renderQueued = false, documentTitle;
+  let readingFile = false, importID = 0, imageImportID = 0, renderQueued = false, documentTitle;
+  function updatePrintButton() {
+    printButton.disabled = busy || readingFile || renderedRevision !== revision || !lastResult;
+  }
   function invalidate() {
     revision++; printButton.disabled = true;
-    status.textContent = words.changed;
+    showStatus("stale", words.changed);
+    setStale(true);
   }
   const loaded = new Promise(resolve => {
     if (frame.contentWindow?.OnePreviewReport) resolve(); else frame.addEventListener("load", resolve, { once: true });
@@ -36,7 +57,7 @@
     if (busy || readingFile) { renderQueued = true; return; }
     busy = true; renderButton.disabled = true; printButton.disabled = true;
     const version = revision;
-    status.textContent = words.working; notices.replaceChildren();
+    showStatus("working", words.working); notices.replaceChildren();
     try {
       await loaded;
       if (!frame.contentWindow.OnePreviewReport) throw { code: "resources" };
@@ -49,13 +70,15 @@
         const notice = document.createElement("li"); notice.textContent = message; notices.append(notice);
       }
       fit();
-      status.textContent = version === revision ? words.ready.replace("{count}", lastResult.pages.length) : words.changed;
-      printButton.disabled = readingFile || version !== revision;
+      const current = version === revision;
+      showStatus(current ? "ready" : "stale", current ? words.ready.replace("{count}", lastResult.pages.length) : words.changed);
+      setStale(!current);
     } catch (error) {
       lastResult = null; document.getElementById("report-viewport").style.height = "160px";
-      status.textContent = words.errors[error.code] || words.errors.resources;
+      setStale(false);
+      showStatus("error", words.errors[error.code] || words.errors.resources);
     } finally {
-      busy = false; renderButton.disabled = readingFile;
+      busy = false; renderButton.disabled = readingFile; updatePrintButton();
       if (renderQueued && !readingFile) { renderQueued = false; render(); }
     }
   }
@@ -69,11 +92,11 @@
   importButton.addEventListener("click", () => document.getElementById("markdown-file").click());
   document.getElementById("markdown-file").addEventListener("change", async event => {
     const file = event.target.files[0]; if (!file) return;
-    invalidate();
     const request = revision;
     const id = ++importID;
     readingFile = true; importButton.disabled = true; renderButton.disabled = true;
-    status.textContent = words.importing;
+    updatePrintButton();
+    showStatus("working", words.importing);
     try {
       if (!/\.(md|markdown)$/i.test(file.name) || file.size > 500000) throw new Error(words.unsupported);
       const bytes = new Uint8Array(await file.arrayBuffer());
@@ -84,7 +107,7 @@
       if (new TextEncoder().encode(text).length > 500000) throw new Error(words.unsupported);
       if (!text.trim()) throw new Error(words.errors.empty);
       if (id !== importID || request !== revision) return;
-      source.value = text; assets = {}; documentTitle = file.name.replace(/\.(md|markdown)$/i, "");
+      source.value = text; assets = {}; clearImages.disabled = true; documentTitle = file.name.replace(/\.(md|markdown)$/i, "");
       fileName.textContent = words.selectedFile.replace("{name}", file.name); fileName.hidden = false;
       document.getElementById("asset-count").textContent = "";
       document.getElementById("image-files").value = "";
@@ -92,12 +115,13 @@
       invalidate(); await render();
     } catch (error) {
       if (id === importID && request === revision) {
-        status.textContent = [words.unsupported, words.encoding, words.errors.empty].includes(error.message) ? error.message : words.read;
+        showStatus("error", [words.unsupported, words.encoding, words.errors.empty].includes(error.message) ? error.message : words.read);
       }
     }
     finally {
       if (id === importID) {
         readingFile = false; importButton.disabled = false; renderButton.disabled = busy;
+        updatePrintButton();
         event.target.value = "";
         if (renderQueued && !busy) { renderQueued = false; render(); }
       }
@@ -105,7 +129,7 @@
   });
   document.getElementById("image-files").addEventListener("change", async event => {
     const files = [...event.target.files]; if (!files.length) return;
-    invalidate();
+    const id = ++imageImportID;
     const request = revision;
     try {
       if (files.length > 16 || files.some(f => f.size > 5 * 1024 * 1024) || files.reduce((n, f) => n + f.size, 0) > 20 * 1024 * 1024) throw new Error(words.imageSize);
@@ -117,14 +141,14 @@
           const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file);
         });
       }
-      if (request !== revision) return;
-      assets = next; document.getElementById("asset-count").textContent = words.images.replace("{count}", files.length);
+      if (id !== imageImportID || request !== revision) return;
+      assets = next; clearImages.disabled = false; document.getElementById("asset-count").textContent = words.images.replace("{count}", files.length);
       invalidate(); await render();
-    } catch (error) { if (request === revision) status.textContent = error.message || words.read; }
-    finally { event.target.value = ""; }
+    } catch (error) { if (id === imageImportID && request === revision) showStatus("error", error.message || words.read); }
+    finally { if (id === imageImportID) event.target.value = ""; }
   });
-  document.getElementById("clear-images").addEventListener("click", () => {
-    assets = {}; document.getElementById("asset-count").textContent = ""; invalidate();
+  clearImages.addEventListener("click", () => {
+    assets = {}; clearImages.disabled = true; document.getElementById("asset-count").textContent = ""; invalidate();
   });
   async function sample() {
     if (busy) return;
@@ -134,11 +158,11 @@
       const response = await fetch(document.getElementById("load-sample").dataset.sample);
       if (!response.ok) throw new Error(words.read);
       const text = await response.text(); if (request !== revision) return;
-      source.value = text; assets = {}; documentTitle = undefined;
+      source.value = text; assets = {}; clearImages.disabled = true; documentTitle = undefined;
       fileName.textContent = ""; fileName.hidden = true;
       document.getElementById("asset-count").textContent = "";
       invalidate(); await render();
-    } catch (error) { if (request === revision) status.textContent = error.message || words.read; }
+    } catch (error) { if (request === revision) showStatus("error", error.message || words.read); }
   }
   document.getElementById("load-sample").addEventListener("click", sample);
   new ResizeObserver(fit).observe(document.getElementById("report-preview"));

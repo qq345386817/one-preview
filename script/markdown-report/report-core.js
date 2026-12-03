@@ -37,7 +37,7 @@
     let text;
     while ((text = walker.nextNode())) {
       if (!arabicScript.test(text.textContent) || text.parentElement.closest("pre, code, svg, .katex, style")) continue;
-      const block = text.parentElement.closest("p,h1,h2,h3,h4,h5,h6,li,blockquote,th,td,.report-header span,.report-footer span,.report-warning");
+      const block = text.parentElement.closest("p,h1,h2,h3,h4,h5,h6,li,blockquote,th,td,.report-header bdi,.report-footer span,.report-warning");
       if (block && !marked.has(block)) { block.classList.add("report-arabic-text"); marked.add(block); }
     }
   }
@@ -143,10 +143,12 @@
       const page = element("section", "report-page");
       page.dir = direction;
       const header = element("header", "report-header");
-      header.append(element("span", "", title), element("span", "", "A4"));
+      const titleIsolation = element("bdi", "", title);
+      titleIsolation.dir = "auto";
+      header.append(titleIsolation);
       body = element("article", "report-body");
       const footer = element("footer", "report-footer");
-      footer.append(element("span", "", title), element("span", "report-page-number"));
+      footer.append(element("span", "report-page-number"));
       page.append(header, body, footer); mount.append(page); pages.push(page);
     }
     function fits() {

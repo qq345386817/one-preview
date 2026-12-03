@@ -40,6 +40,10 @@ const statusIs = (page, text) => page.waitForFunction(text => document.querySele
           assert.deepEqual(Object.keys(words).sort(), ['ready', 'changed', 'working', 'images', 'duplicates', 'imageSize', 'unsupported', 'read', 'encoding', 'errors', 'labels', 'print', 'importing', 'selectedFile'].sort());
           assert.ok(words.selectedFile.includes('{name}') && words.importing.length > 5);
           assert.equal(await page.locator('#import-markdown').getAttribute('type'), 'button');
+          assert.equal(await page.locator('#markdown-file').getAttribute('tabindex'), '-1');
+          assert.ok(await page.locator('#clear-images').isDisabled());
+          assert.ok(await page.evaluate(() => document.querySelector('.tool-feedback').offsetTop <
+            document.querySelector('.tool-editor').offsetTop));
           assert.equal(await page.locator('#import-markdown').innerText(), await page.locator('#markdown-file').getAttribute('aria-label'));
           assert.equal(await page.locator('#markdown-file-name').isVisible(), false);
           assert.deepEqual(Object.keys(words.errors).sort(), ['empty', 'size', 'pages', 'row', 'block', 'width', 'fonts', 'resources'].sort());
@@ -79,9 +83,12 @@ const statusIs = (page, text) => page.waitForFunction(text => document.querySele
           if (variant === 'desktop') {
             await page.locator('#markdown-source').fill('');
             assert.equal(await page.locator('#report-status').innerText(), words.changed);
+            assert.equal(await page.locator('.tool-feedback').getAttribute('data-state'), 'stale');
+            assert.ok(await page.locator('[data-preview-stale]').isVisible());
             assert.ok(await page.locator('#print-report').isDisabled());
             await page.locator('#render-report').click();
             await statusIs(page, words.errors.empty);
+            assert.equal(await page.locator('.tool-feedback').getAttribute('data-state'), 'error');
             await page.locator('#markdown-file').setInputFiles({ name: 'invalid.md', mimeType: 'text/markdown', buffer: Buffer.from([0xc3, 0x28]) });
             await statusIs(page, words.encoding);
             await page.locator('#markdown-file').setInputFiles({ name: 'unsupported.txt', mimeType: 'text/plain', buffer: Buffer.from('test') });
@@ -130,6 +137,7 @@ const statusIs = (page, text) => page.waitForFunction(text => document.querySele
       // The selector must navigate to the same tool, not to the site's home page.
       for (const locale of locales) {
         await page.locator('.language-switch select').selectOption(route(locale));
+        await page.locator('.language-switch button').click();
         await page.waitForURL(base + route(locale));
         await ready(page);
         assert.equal(await page.locator('html').getAttribute('lang'), locale);

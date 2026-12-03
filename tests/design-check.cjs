@@ -15,7 +15,7 @@ const palette = css.replace(/#fff\b/g, '#ffffff');
 const rgb = hex => hex.replace('#', '').match(/../g).map(x => parseInt(x, 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
 const luminance = hex => rgb(hex).reduce((sum, c, i) => sum + c * [.2126, .7152, .0722][i], 0);
 const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + .05) / (Math.min(luminance(a), luminance(b)) + .05);
-for (const [fg, bg] of [['#15253c', '#f8fafc'], ['#5d6c80', '#ffffff'], ['#5d6c80', '#edf5ff'], ['#075ab1', '#f8fafc'], ['#075ab1', '#edf5ff'], ['#eaf1f9', '#101821'], ['#a7b7ca', '#16212c'], ['#a7b7ca', '#192e44'], ['#b2d6ff', '#192e44'], ['#ffffff', '#0872dd']]) {
+for (const [fg, bg] of [['#15253c', '#f8fafc'], ['#5d6c80', '#ffffff'], ['#5d6c80', '#edf5ff'], ['#075ab1', '#f8fafc'], ['#075ab1', '#edf5ff'], ['#eaf1f9', '#101821'], ['#a7b7ca', '#16212c'], ['#a7b7ca', '#192e44'], ['#79b8ff', '#192e44'], ['#ffffff', '#0872dd']]) {
   assert.ok(palette.includes(fg) && palette.includes(bg), 'Unexpected brand palette');
   assert.ok(contrast(fg, bg) >= 4.5, `Insufficient text contrast: ${fg} / ${bg}`);
 }
@@ -47,7 +47,8 @@ for (const locale of locales) {
     const html = fs.readFileSync(path.join(root, prefix, file), 'utf8');
     assert.ok(html.includes('class="skip-link" href="#main-content"'));
     assert.equal((html.match(/id="main-content"/g) || []).length, 1);
-    assert.ok(html.includes('base.css?v=20261121'));
+    assert.ok(html.includes('base.css?v=20261202-audit'));
+    assert.match(html, /<a class="brand" [^>]+aria-label="[^"]+"><img src="\/images\/brand-icon\.svg"/);
     assert.ok(html.includes(`href="/${prefix}tools/markdown-to-pdf/"`));
     if (file === 'index.html') {
       assert.ok(html.includes(`src="/${image}?v=${previewRevision}"`));

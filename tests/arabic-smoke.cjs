@@ -19,6 +19,12 @@ const output = process.env.ONEPREVIEW_SITE_QA_DIR || '/tmp/onepreview-arabic-qa'
         assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
         assert.equal(await page.locator('.footer-languages a[aria-current="page"]').innerText(), 'العربية');
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, route);
+        if (route === '/ar/') {
+          await page.locator('.view-switch label:has(input[value="source"])').click();
+          assert.equal(await page.locator('.sample-page[data-file="md"] .source').evaluate(e => getComputedStyle(e).direction), 'rtl');
+          await page.locator('label:has(> input[name="sample"][value="json"])').click();
+          assert.equal(await page.locator('.sample-page[data-file="json"] .source').evaluate(e => getComputedStyle(e).direction), 'ltr');
+        }
         if (route.endsWith('markdown-to-pdf/')) {
           await page.waitForFunction(() => !document.querySelector('#print-report').disabled);
           const frame = page.frames().find(f => /\/report(?:\.html)?$/.test(f.url()));
@@ -32,6 +38,14 @@ const output = process.env.ONEPREVIEW_SITE_QA_DIR || '/tmp/onepreview-arabic-qa'
     const report = await context.newPage();
     await report.goto(base + '/script/markdown-report/report.html');
     await report.waitForFunction(() => !!window.OnePreviewReport);
+    const mixed = await report.evaluate(async () => {
+      await window.OnePreviewReport.render('# تقرير\n\n- [x] Markdown\n- بند عادي', { title: '01-Markdown' });
+      const title = document.querySelector('.report-header bdi');
+      const [task, ordinary] = document.querySelectorAll('.report-body li');
+      return [title.textContent, getComputedStyle(title).direction,
+        getComputedStyle(task).listStyleType, getComputedStyle(ordinary).listStyleType];
+    });
+    assert.deepEqual(mixed, ['01-Markdown', 'ltr', 'none', 'disc']);
     const long = '# تقرير طويل\n\n```javascript\n' + Array.from({ length: 180 }, (_, i) => `const line${i} = ${i};`).join('\n') + '\n```\n\nنهاية التقرير.';
     const directions = await report.evaluate(async markdown => {
       await window.OnePreviewReport.render(markdown, {});

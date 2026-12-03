@@ -53,19 +53,11 @@ test, not the separate `design_check` or `design_system_check` artifact validato
 The redesign's canvas, tokens, reference manual and test outputs stay local; only
 the production HTML/CSS, original product images and reusable tests are published.
 
-The screenshot manifest records real native macOS 1.4.8 (154) verification windows
-from the 2026-11-14 local refresh, including image SHA-256 hashes, local source and capture revision;
-tests derive cache keys from that manifest instead of hardcoding a release. This
-does not mean a new App Store build or website deployment has happened. Home/help
-content distinguishes native Markdown import/PDF export from the independent web
-tool, and the visible native PDF answer must match its FAQ structured data.
-Design checks validate image bytes and versioned image URLs. Each homepage labels
-the UI preview version without promising App Store parity. Raw captures and
-accessibility evidence stay local.
-
-The same-day Dark Mode follow-up removes the duplicate system capsule in the
-native Mac toolbar; the manifest capture revision distinguishes that refresh
-without changing the App version. Every public page also has visible, wrapping
+The screenshot manifest records full 1.5.1 macOS folder-reading windows for all
+12 languages, with exact image hashes and a capture revision. Tests derive cache
+keys from that manifest. Home and help distinguish native PDF export from the web
+tool. SEO tests compare the native workflow answers with FAQ structured data.
+Every public page also has visible, wrapping
 language links in its footer, with canonical destinations and a current-language
 marker. SEO tests follow ordinary HTML anchors from the English homepage and
 require all 60 pages to be reachable. UI checks cover footer link targets and
