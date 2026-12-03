@@ -49,21 +49,22 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="manifest" href="../favicon/site.webmanifest">
   <meta name="theme-color" content="#0A84FF">
-  <link rel="stylesheet" href="../style/base.css?v=20261121">
+  <link rel="stylesheet" href="../style/base.css?v=20261202-audit">
   <script type="application/ld+json" data-seo="seo-1">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OnePreview","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, iOS, iPadOS","description":"フォルダ内のMarkdownを続けて読み、文書リンクをたどり、ファイル名と本文を検索。最大20件のMarkdownを選んで並べ替え、しおり付きの1つのPDFに書き出せます。","url":"https://one-preview.luopeike.com/ja/","downloadUrl":"https://apps.apple.com/app/id6760284919","image":"https://one-preview.luopeike.com/images/social-preview.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://apps.apple.com/app/id6760284919"},"featureList":["Markdownプレビュー","MDXプレビュー","TextBundleとTextPackのプレビュー","ソースコードプレビュー","JSON、YAML、XML、CSV、TSV、TOML、ENV, INI, propertiesのプレビュー","ZIP/TAR.GZ/TGZアーカイブプレビュー","SQLiteデータベースプレビュー","macOS向けFinder Quick Look拡張機能","Preferred editors and Open With on macOS","JSONL / NDJSON","INI / properties / plist","アプリでMarkdownを読み込み、レポートPDFに","フォルダの閲覧と検索","しおり付き PDF に結合","Markdown の表示設定"],"inLanguage":"ja","isAccessibleForFree":true}</script>
   <script type="application/ld+json" data-seo="seo-2">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OnePreview","item":"https://one-preview.luopeike.com/ja/"}]}</script>
   <script type="application/ld+json" data-seo="seo-3">{"@context":"https://schema.org","@type":"WebSite","name":"OnePreview","url":"https://one-preview.luopeike.com/","inLanguage":"ja","description":"フォルダ内のMarkdownを続けて読み、文書リンクをたどり、ファイル名と本文を検索。最大20件のMarkdownを選んで並べ替え、しおり付きの1つのPDFに書き出せます。","publisher":{"@type":"Organization","name":"OnePreview"},"@id":"https://one-preview.luopeike.com/#website","hasPart":[{"@type":"WebApplication","@id":"https://one-preview.luopeike.com/ja/tools/markdown-to-pdf/#application","url":"https://one-preview.luopeike.com/ja/tools/markdown-to-pdf/","name":"OnePreview Markdown → PDF"}]}</script>
   <title>OnePreview | Markdown フォルダの閲覧・検索と PDF 出力</title>
-  <link rel="stylesheet" href="/style/home.css?v=20261121">
-  <script defer src="/script/home.js?v=20261121"></script>
+  <link rel="stylesheet" href="/style/home.css?v=20261202-audit">
+  <script defer src="/script/home.js?v=20261202"></script>
+  <script src="/script/site-navigation.js?v=20261202" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main-content">本文へスキップ</a>
   <div class="page">
     <div class="container">
       <header class="topbar">
-      <a class="brand" href="/ja/" aria-label="OnePreview ホーム"><img src="../favicon/apple-touch-icon.png" alt="OnePreview" aria-hidden="true" width="38" height="38"><span>OnePreview</span></a>
-      <nav class="nav" aria-label="メインナビゲーション"><a class="active" href="/ja/">ホーム</a><a href="/ja/help">ヘルプ</a><a href="/ja/support">サポート</a><a href="/ja/privacy-policy">プライバシー</a><a href="/ja/tools/markdown-to-pdf/">PDFツール</a><label class="language-switch"><span>言語</span><select aria-label="言語" onchange="if (this.value) window.location.href=this.value"><option value="/" >English</option><option value="/zh-Hans/" >简体中文</option><option value="/zh-Hant/" >繁體中文</option><option value="/ja/" selected>日本語</option><option value="/ko/" >한국어</option><option value="/de/" >Deutsch</option><option value="/fr/" >Français</option><option value="/hi/" >हिन्दी</option><option value="/id/" >Bahasa Indonesia</option><option value="/ru/" >Русский</option><option value="/es-MX/">Español (México)</option><option value="/ar/">العربية</option></select></label></nav>
+      <a class="brand" href="/ja/" aria-label="OnePreview ホーム"><img src="/images/brand-icon.svg" alt="OnePreview" aria-hidden="true" width="38" height="38"><span>OnePreview</span></a>
+      <nav class="nav" aria-label="メインナビゲーション"><a class="active" href="/ja/">ホーム</a><a href="/ja/help">ヘルプ</a><a href="/ja/support">サポート</a><a href="/ja/privacy-policy">プライバシー</a><a href="/ja/tools/markdown-to-pdf/">PDFツール</a><form class="language-switch" hidden><span>言語</span><select aria-label="言語"><option value="/" >English</option><option value="/zh-Hans/" >简体中文</option><option value="/zh-Hant/" >繁體中文</option><option value="/ja/" selected>日本語</option><option value="/ko/" >한국어</option><option value="/de/" >Deutsch</option><option value="/fr/" >Français</option><option value="/hi/" >हिन्दी</option><option value="/id/" >Bahasa Indonesia</option><option value="/ru/" >Русский</option><option value="/es-MX/">Español (México)</option><option value="/ar/">العربية</option></select><button type="submit" aria-label="言語を切り替える" title="言語を切り替える">✓</button></form></nav>
     </header>
       <main id="main-content" tabindex="-1">
         <section class="hero">
@@ -72,7 +73,6 @@
             <p class="lead">フォルダ内のMarkdownを続けて読み、文書リンクをたどり、ファイル名と本文を検索。最大20件のMarkdownを選んで並べ替え、しおり付きの1つのPDFに書き出せます。</p>
             <div class="actions">
       <a class="button primary" href="https://apps.apple.com/app/id6760284919"><img class="store-icon" src="../images/app-store-icon.svg" alt="App Store" aria-hidden="true">App Store でダウンロード</a>
-      <a class="button ghost" href="/ja/help">設定ヘルプを読む</a>
       <a class="button ghost" href="/ja/tools/markdown-to-pdf/">MarkdownをPDFに</a>
     </div><p class="kicker">macOSのFinder Quick Look · iPhone／iPadのファイルビューア</p>
           </div>
@@ -84,25 +84,25 @@
         <section class="sample-section" id="file-demo" aria-labelledby="demo-title">
           <div class="sample-intro"><h2 id="demo-title">ファイルをプレビュー</h2><p>サンプルを選び、プレビューとソースを切り替えてみましょう。</p></div>
           <div class="sample-desk"><fieldset class="sample-files"><legend>サンプルファイル</legend><label><input type="radio" name="sample" value="md" checked><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h5"/></svg><bdi>README.md</bdi></span></label><label><input type="radio" name="sample" value="json"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H7v5l-2 3 2 3v5h2 M15 4h2v5l2 3-2 3v5h-2"/></svg><bdi>settings.json</bdi></span></label><label><input type="radio" name="sample" value="csv"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M10 5v14"/></svg><bdi>readings.csv</bdi></span></label></fieldset>
-          <div class="sample-reader"><fieldset class="view-switch"><legend class="visually-hidden">表示モード</legend><label><input type="radio" name="mode" value="preview" checked><span>プレビュー</span></label><label><input type="radio" name="mode" value="source"><span>ソース</span></label></fieldset>
-          <div class="sample-paper" tabindex="0" role="group" aria-labelledby="demo-title" data-key-hint="プレビューにフォーカスしてスペースキーを押すと、表示を切り替えられます。"><div class="sample-page" data-file="md"><p class="file-name" dir="ltr">README.md</p><div class="rendered"><h3>川辺の観察ノート</h3><p>川沿いの遊歩道にある3地点で水温を記録しました。</p><ol class="trail"><li>湧き水</li><li>歩道橋</li><li>河口</li></ol></div><pre class="source" dir="ltr"><code># 川辺の観察ノート
+          <div class="sample-reader"><div class="reader-toolbar"><bdi class="file-name" data-title="md">README.md</bdi><bdi class="file-name" data-title="json">settings.json</bdi><bdi class="file-name" data-title="csv">readings.csv</bdi><fieldset class="view-switch"><legend class="visually-hidden">表示モード</legend><label><input type="radio" name="mode" value="preview" checked><span>プレビュー</span></label><label><input type="radio" name="mode" value="source"><span>ソース</span></label></fieldset></div>
+          <div class="sample-paper" tabindex="0" role="group" aria-labelledby="demo-title" data-key-hint="プレビューにフォーカスしてスペースキーを押すと、表示を切り替えられます。"><div class="sample-page" data-file="md"><div class="rendered"><h3>川辺の観察ノート</h3><p>川沿いの遊歩道にある3地点で水温を記録しました。</p><ol class="trail"><li>湧き水</li><li>歩道橋</li><li>河口</li></ol></div><pre class="source" dir="ltr"><code># 川辺の観察ノート
 
 川沿いの遊歩道にある3地点で水温を記録しました。
 
 ```mermaid
 flowchart LR
   A[&quot;湧き水&quot;] --&gt; B[&quot;歩道橋&quot;] --&gt; C[&quot;河口&quot;]
-```</code></pre></div><div class="sample-page" data-file="json"><p class="file-name" dir="ltr">settings.json</p><div class="rendered"><pre class="json-view" dir="ltr"><code>{
+```</code></pre></div><div class="sample-page" data-file="json"><div class="rendered"><pre class="json-view" dir="ltr"><code>{
   <b>"project"</b>: <i>&quot;river-trail&quot;</i>,
   <b>"stations"</b>: <i>3</i>,
   <b>"unit"</b>: <i>&quot;°C&quot;</i>
-}</code></pre></div><pre class="source" dir="ltr"><code>{&quot;project&quot;:&quot;river-trail&quot;,&quot;stations&quot;:3,&quot;unit&quot;:&quot;°C&quot;}</code></pre></div><div class="sample-page" data-file="csv"><p class="file-name" dir="ltr">readings.csv</p><div class="rendered"><table><thead><tr><th scope="col">観測地点</th><th scope="col">水温（°C）</th></tr></thead><tbody><tr><th scope="row">湧き水</th><td>11.8</td></tr><tr><th scope="row">歩道橋</th><td>14.2</td></tr><tr><th scope="row">河口</th><td>15.6</td></tr></tbody></table></div><pre class="source" dir="ltr"><code>観測地点,水温（°C）
+}</code></pre></div><pre class="source" dir="ltr"><code>{&quot;project&quot;:&quot;river-trail&quot;,&quot;stations&quot;:3,&quot;unit&quot;:&quot;°C&quot;}</code></pre></div><div class="sample-page" data-file="csv"><div class="rendered"><table><thead><tr><th scope="col">観測地点</th><th scope="col">水温（°C）</th></tr></thead><tbody><tr><th scope="row">湧き水</th><td>11.8</td></tr><tr><th scope="row">歩道橋</th><td>14.2</td></tr><tr><th scope="row">河口</th><td>15.6</td></tr></tbody></table></div><pre class="source" dir="ltr"><code>観測地点,水温（°C）
 湧き水,11.8
 歩道橋,14.2
 河口,15.6</code></pre></div></div></div></div>
         </section>
         <section class="section" id="folder-reading">
-          <figure class="product-panel document-example"><img class="app-screenshot" src="/images/previews/ja.png?v=1.4.8-154-20261114-dark" alt="Mac版OnePreviewで表示した図、表、数式を含むMarkdown文書" width="1180" height="820" decoding="async"><figcaption class="preview-caption"><span>OnePreview · macOS · 1.4.8</span><span>画面プレビュー。App Store のバージョンと異なる場合があります。</span></figcaption></figure>
+          <figure class="product-panel document-example"><img class="app-screenshot" src="/images/previews/ja.png?v=1.5.1-156-folder-20261202-audit" alt="Mac版OnePreviewで表示した図、表、数式を含むMarkdown文書" width="1180" height="820" decoding="async"><figcaption class="preview-caption"><span>OnePreview · macOS · 1.5.1</span><span>画面プレビュー。App Store のバージョンと異なる場合があります。</span></figcaption></figure>
           <div class="folder-story"><p class="section-kicker">OnePreview 1.5.1 の機能</p><h2>Markdown フォルダを閲覧・検索して PDF に</h2>
           <div class="feature-grid compact-grid"><details class="feature"><summary>フォルダの閲覧と検索</summary><p>OnePreviewでフォルダを開き、文書を切り替え、Markdownの相対リンクや見出しへ移動できます。戻る・進むで閲覧履歴をたどり、同じセッション内では表示モードと読書位置を復元します。許可したフォルダ内のファイル名と読めるテキストを検索。走査上限に達すると一部の結果であることを表示し、検索索引はディスクに保存しません。</p></details><details class="feature"><summary>しおり付き PDF に結合</summary><p>アプリで開いたフォルダとサブフォルダから、最大20件の.mdまたは.markdownを選択。順序を調整してプレビューし、文書ごとのしおり付きA4 PDFに書き出せます。上限は100ページ、64 MiB。アクセス権とサイズ制限の範囲でローカルの相対パス画像を埋め込み、欠落・リモート・範囲外の画像はプレースホルダーで示します。元のファイルは変更しません。</p></details><details class="feature"><summary>Markdown の表示設定</summary><p>システム連動・ライト・ダーク・暖色の紙のテーマ、フォント、文字サイズ、余白、読書幅を選べます。</p></details></div>
           <div class="actions"><a class="button compact" href="/ja/help#read-markdown-folder">フォルダの閲覧ガイド</a><a class="button compact" href="/ja/help#export-folder-pdf">PDF の結合手順</a></div>

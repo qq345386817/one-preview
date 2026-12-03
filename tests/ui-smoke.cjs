@@ -54,8 +54,13 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
             assert.ok(state.width <= state.viewport + 1, route + ' overflows horizontally');
             assert.ok(state.images, route + ' has missing images');
             assert.ok(state.headingWeight <= 700, route + ' has excessive headline weight');
-            const smallTargets = await page.locator('.nav > a, .language-switch select, .actions > .button, .footer-languages a').evaluateAll(nodes => nodes.filter(n => n.getBoundingClientRect().height < 43).map(n => n.textContent));
+            const smallTargets = await page.locator('.nav > a, .language-switch select, .language-switch button, .actions > .button, .footer-languages a, .support-card p a').evaluateAll(nodes => nodes.filter(n => n.getBoundingClientRect().height < 43).map(n => n.textContent));
             assert.deepEqual(smallTargets, [], route + ' has undersized navigation or action targets');
+            if (type === 'support' || type === 'privacy-policy') {
+              const links = page.locator('main a[href^="mailto:"], .support-card p a');
+              assert.ok(await links.count());
+              assert.ok(await links.evaluateAll(nodes => nodes.every(node => getComputedStyle(node).textDecorationLine.includes('underline'))));
+            }
             if (width <= 560) {
               const header = await page.evaluate(() => {
                 const brand = document.querySelector('.brand').getBoundingClientRect();
@@ -67,6 +72,18 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
             assert.ok(await page.locator('a[href="https://apps.apple.com/app/id6760284919"]').count());
             assert.equal(await page.locator('a[href*=".dmg"]').count(), 0);
             if (type === 'index') {
+              assert.equal(await page.locator('.hero .actions .button').count(), 2);
+              const boxes = await page.evaluate(() => {
+                const left = document.querySelector('#native-markdown-pdf').getBoundingClientRect();
+                const right = document.querySelector('#markdown-pdf').getBoundingClientRect();
+                const styles = getComputedStyle(document.querySelector('#markdown-pdf'));
+                return { left: left.top, right: right.top, padding: parseFloat(styles.paddingTop), divider: styles.borderTopWidth };
+              });
+              if (width > 760) {
+                assert.ok(Math.abs(boxes.left - boxes.right) <= 1 && boxes.padding === 0, route + ' PDF desktop columns');
+              } else {
+                assert.equal(boxes.divider, '1px', route + ' PDF mobile divider');
+              }
               const studio = await page.locator('.hero-art img').evaluate(img => new URL(img.currentSrc).pathname);
               assert.equal(studio.includes('folder-studio-dark'), colorScheme === 'dark', route + ' should match the system appearance');
               assert.equal(await page.locator('.app-screenshot').getAttribute('src'), `/images/previews/${locale || 'en'}.png?v=${previewRevision}`);
@@ -102,6 +119,11 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
           const raw = selected.locator('.source');
           assert.ok(await raw.isVisible());
           assert.ok((await raw.innerText()).includes({ md: 'flowchart LR', json: '"river-trail"', csv: '11.8' }[sample]));
+          assert.equal(await desk.evaluate(element => {
+            const title = [...element.querySelectorAll('.file-name')].find(node => node.offsetWidth);
+            const a = title.getBoundingClientRect(), b = element.querySelector('.view-switch').getBoundingClientRect();
+            return a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+          }), true, locale + ' sample title and controls must not overlap');
           await desk.locator('.sample-paper').focus();
           await page.keyboard.press('Space');
           assert.ok(await preview.isVisible());
@@ -136,6 +158,8 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
       await page.keyboard.press('Enter');
       assert.equal(await page.locator('main').evaluate(n => n === document.activeElement), true);
       await page.locator('.language-switch select').selectOption('/zh-Hans/help');
+      assert.equal(new URL(page.url()).pathname, '/help', 'Choosing a language must not navigate until confirmed');
+      await page.locator('.language-switch button').click();
       await page.waitForURL('**/zh-Hans/help');
       assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
       await page.locator('.nav a[href="/zh-Hans/"]').click();

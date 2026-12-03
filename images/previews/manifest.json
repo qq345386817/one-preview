@@ -1,8 +1,10 @@
 {
-  "version": "1.4.8",
-  "build": "154",
-  "capturedOn": "2026-11-14",
-  "source": "Real native windows from local verification builds; the original eleven use a development-signed Release build and Arabic uses a Debug build. Not an App Store upload or release.",
+  "version": "1.5.1",
+  "build": "156",
+  "revision": "folder-20261202-audit",
+  "capturedOn": "2026-12-02",
+  "source": "Full native macOS windows from a local Debug build, opened to a Markdown document inside a folder.",
+  "executableSHA256": "d5ab4ee93f86b8adfcc29058162ab6801ba87f661962861e55b6b12dd2330c09",
   "images": [
     {
       "locale": "en",
@@ -10,7 +12,7 @@
       "file": "en.png",
       "width": 1180,
       "height": 820,
-      "sha256": "df89083d739d28900f8b631bc50aa32fa46d3a88d8dcc7ef7729291e01c24aff"
+      "sha256": "28b34646f864332d4d8dcf260ee10660f341db8972da07ccb3272176d540984d"
     },
     {
       "locale": "zh-Hans",
@@ -18,7 +20,7 @@
       "file": "zh-Hans.png",
       "width": 1180,
       "height": 820,
-      "sha256": "03ae0b994d5a78ddbb2fb3e49b1a4391c8def3777e021d7bd2a13b05abe7b475"
+      "sha256": "972fbfa2b7b34bcc5b71e4ef9318eb98d29cb6c2cb47ae6006738f044de549c9"
     },
     {
       "locale": "zh-Hant",
@@ -26,7 +28,7 @@
       "file": "zh-Hant.png",
       "width": 1180,
       "height": 820,
-      "sha256": "7496657d2affa97e21eeca1c2a465f465a85ab312389cd0e07c3d6544923472e"
+      "sha256": "587ab2525b4952cd3a50e36bc78ad043a50cb501b14c8ce0a57b73ec5ed0a4ac"
     },
     {
       "locale": "ja",
@@ -34,7 +36,7 @@
       "file": "ja.png",
       "width": 1180,
       "height": 820,
-      "sha256": "d8f9fc55970ee86c12cfbac334b79b07ec88f8e9de22158e9783897e8c7806c5"
+      "sha256": "627f3c4cc0d90d0cff1e1044d8816b1c3298e0fe8f0cb45bae0a507b7d5438f0"
     },
     {
       "locale": "ko",
@@ -42,7 +44,7 @@
       "file": "ko.png",
       "width": 1180,
       "height": 820,
-      "sha256": "4587494a7b8388c3e36e6ffeeb9fb11ce2c9176b2ae8cd573a9d16fc3f9d4378"
+      "sha256": "dcda56fc0cd63da847dd8e9f672df6763a7c4edbe8f8e712eb3a77a83a556d9b"
     },
     {
       "locale": "de",
@@ -50,7 +52,7 @@
       "file": "de.png",
       "width": 1180,
       "height": 820,
-      "sha256": "66a56d785ef85821a66a0f6a07a1c4c56721c1869b7c6fe7c572e1e6def798d4"
+      "sha256": "7c691bb0d582dfdb4977e35a475c0b62a07356ac15e64e2a23bb6dd47e2bc9f6"
     },
     {
       "locale": "fr",
@@ -58,7 +60,7 @@
       "file": "fr.png",
       "width": 1180,
       "height": 820,
-      "sha256": "65dc4661d3d7c0d94d96e0c329c58be9dbe8f661ebe9de6da3f4e8cebd532215"
+      "sha256": "496ed8831a25b1278121b60b992d478d37b941b7a1f3e890e14cd5922f680482"
     },
     {
       "locale": "hi",
@@ -66,7 +68,7 @@
       "file": "hi.png",
       "width": 1180,
       "height": 820,
-      "sha256": "6f93259c3b667c4f57e032a2aaedf7efe3c0564ada12693b5fe300e435b56bbd"
+      "sha256": "5fecc641e818f6900a83efe8a10e9d14dc1294a514278b89921a4a47f2feae8b"
     },
     {
       "locale": "id",
@@ -74,7 +76,7 @@
       "file": "id.png",
       "width": 1180,
       "height": 820,
-      "sha256": "22afb38eac0a5b165d1debf3558cec04628581c6d344a71572aff8c4beca62c1"
+      "sha256": "25d224d7f3a602cfa34b73691ac2585ca8df751547a3807a311365c9106f100e"
     },
     {
       "locale": "ru",
@@ -82,7 +84,7 @@
       "file": "ru.png",
       "width": 1180,
       "height": 820,
-      "sha256": "64af5cb983d57b52204e17e1df289808323f0eb9ef84862e97d40a1de86c5d43"
+      "sha256": "49c752139a314712afc6ba809c75623bd129216f52c8ed25e49c6587c6899126"
     },
     {
       "locale": "es-MX",
@@ -90,7 +92,7 @@
       "file": "es-MX.png",
       "width": 1180,
       "height": 820,
-      "sha256": "23602961acbf0d85cb9d0222107e7012b4f6589cbb1ffc69b8176122e04732fb"
+      "sha256": "9a7356abb83d78c70776c7c096e199bf38673295037b42f15f3efa17bfc7005b"
     },
     {
       "locale": "ar",
@@ -98,12 +100,8 @@
       "file": "ar.png",
       "width": 1180,
       "height": 820,
-      "sha256": "0f2626f6c60e77febe9f0a7a6a08ecc5c8983e72e57d93959808e5557a4e3264",
-      "capturedOn": "2026-11-15",
-      "configuration": "Debug",
-      "captureExecutableSHA256": "9725da1d1ac8eb900f4c8324f1870f91ba6e2d0a9b13c067540aad33898a6d06"
+      "sha256": "3adc32c154d7d735b583208b2efa7306bf16ed8cd23b03e0ee0b14ce0a388bbb",
+      "interfaceDirection": "rtl"
     }
-  ],
-  "revision": "20261114-dark",
-  "captureExecutableSHA256": "4a027f837ff6f115e29c937afed96a574cf115e915d5a5521d01e1d3e058fd95"
+  ]
 }

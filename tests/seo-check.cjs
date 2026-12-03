@@ -22,7 +22,7 @@ const decode = text => text.replaceAll('&quot;', '"').replaceAll('&#x27;', "'")
   .replaceAll('&gt;', '>').replaceAll('&lt;', '<').replaceAll('&amp;', '&');
 
 function verifyVisibleAnswer(html, faq, id) {
-  const visible = html.match(new RegExp(`<article class="faq-item" id="${id}"><h2>(.*?)</h2><p>(.*?)</p></article>`));
+  const visible = html.match(new RegExp(`<article class="faq-item" id="${id}"><h[23]>(.*?)</h[23]><p>(.*?)</p></article>`));
   assert.ok(visible, `Help article missing: ${id}`);
   const question = faq.mainEntity.find(item => item.name === decode(visible[1]));
   assert.ok(question, `FAQ question missing: ${id}`);
@@ -72,7 +72,7 @@ for (const locale of locales) {
     if (locale === 'zh-Hans' && type === 'help') assert.ok([...description].length >= 150 && [...description].length <= 160, 'Keep the reported help-page snippet informative');
     for (const image of html.matchAll(/<img\b[^>]*>/g)) {
       assert.ok(/\balt="[^"]+"/.test(image[0]), route + ': missing descriptive image alt');
-      if (/app-store-icon\.svg|favicon\/apple-touch-icon\.png/.test(image[0])) assert.ok(image[0].includes('aria-hidden="true"'), 'Decorative brand icons must not duplicate the link label');
+      if (/app-store-icon\.svg|images\/brand-icon\.svg/.test(image[0])) assert.ok(image[0].includes('aria-hidden="true"'), 'Decorative brand icons must not duplicate the link label');
     }
     assert.match(html, new RegExp(`<html lang="${locale}"`));
     assert.ok(html.includes(`rel="canonical" href="${origin + route}"`));
