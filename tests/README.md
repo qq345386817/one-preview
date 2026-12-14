@@ -6,18 +6,18 @@ then run `node tests/ui-smoke.cjs` with Playwright installed for development.
 `ONEPREVIEW_SITE_URL` defaults to `http://127.0.0.1:8765` and screenshots are written
 outside the repository to `ONEPREVIEW_SITE_QA_DIR` (default `/tmp/onepreview-site-qa`).
 
-The suite checks all 48 localized landing/help/support/privacy pages in Chromium
+The suite checks all 56 localized landing/help/support/privacy pages in Chromium
 and WebKit, 1440/768/390/320px viewports, light and dark themes, image loading,
 headline hierarchy, long-word overflow, keyboard skip links, 44px action targets,
-language selection, navigation and the PDF tool entry. All 12 languages, including
-es-MX and Arabic, are required. Each landing page uses its original localized App screenshot;
+language selection, navigation and the PDF tool entry. All 14 languages, including
+es-MX, Arabic, pt-BR and Turkish, are required. Each landing page uses its original localized App screenshot;
 no mock native window is substituted. Use `ONEPREVIEW_SITE_BROWSERS=chromium`
 explicitly when the WebKit executable is unavailable; this is not a Safari pass.
 The PDF tool's document conversion regression remains in the native repository's
 `scripts/markdown_report_web_smoke.mjs`.
 
 Run `node tests/tool-localization-smoke.cjs` against the same server to check all
-12 tool routes in Chromium and WebKit, desktop/mobile/light/dark layouts, static
+14 tool routes in Chromium and WebKit, desktop/mobile/light/dark layouts, static
 SEO alternates and sitemap coverage, translated examples (including Mermaid and
 math), localized status/errors/image counts/page footers, file input, print
 handoff, stale-preview protection and language-switch navigation. Screenshots
@@ -34,7 +34,7 @@ WebKit runtime is unavailable; this is not a Safari pass. Run
 `node tests/markdown-import-smoke.cjs` for reimport, cancellation, stale reads,
 import-during-render and localized read-error regression checks.
 
-Run `node tests/seo-check.cjs` without extra dependencies to audit all 60 public
+Run `node tests/seo-check.cjs` without extra dependencies to audit all 70 public
 pages, canonical and language alternates, sitemap coverage, App/WebApplication
 separation, localized tool capabilities and FAQ, internal links and the concise
 `llms.txt` guide. This checks source consistency, not search-engine indexing or
@@ -47,20 +47,20 @@ the distinction from choosing OnePreview in Files on iPhone or iPad. The content
 guide documents original-file handoff without changing system associations.
 
 Run `node tests/design-check.cjs` to verify the website's two-theme text contrast,
-all 12 full-window PNGs and their language mapping, format coverage, keyboard skip
+all 14 full-window PNGs and their language mapping, format coverage, keyboard skip
 links, local dependencies and stylesheet cache version. This is a source regression
 test, not the separate `design_check` or `design_system_check` artifact validator.
 The redesign's canvas, tokens, reference manual and test outputs stay local; only
 the production HTML/CSS, original product images and reusable tests are published.
 
-The screenshot manifest records full 1.5.1 macOS folder-reading windows for all
-12 languages, with exact image hashes and a capture revision. Tests derive cache
+The screenshot manifest records full macOS folder-reading windows for all
+14 languages, with exact image hashes and a capture revision. Tests derive cache
 keys from that manifest. Home and help distinguish native PDF export from the web
 tool. SEO tests compare the native workflow answers with FAQ structured data.
 Every public page also has visible, wrapping
 language links in its footer, with canonical destinations and a current-language
 marker. SEO tests follow ordinary HTML anchors from the English homepage and
-require all 60 pages to be reachable. UI checks cover footer link targets and
+require all 70 pages to be reachable. UI checks cover footer link targets and
 navigation with JavaScript disabled. This improves discovery; it neither identifies
 Google's exact reason for withholding indexing nor guarantees indexing after
 deployment. A successful sitemap or live URL test is not an indexed-page result.

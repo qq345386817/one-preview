@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
-const locales = ['', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'hi', 'id', 'ru', 'es-MX', 'ar'];
+const locales = ['', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'hi', 'id', 'ru', 'es-MX', 'ar', 'pt-BR', 'tr'];
 const previews = JSON.parse(fs.readFileSync(path.join(root, 'images/previews/manifest.json'), 'utf8'));
 assert.match(previews.version, /^\d+\.\d+\.\d+$/);
 assert.match(previews.build, /^\d+$/);
@@ -58,4 +58,4 @@ for (const locale of locales) {
     }
   }
 }
-console.log('Design source checks passed: 60 pages, 12 authentic localized screenshots, full format coverage, keyboard entry, theme contrast and local assets. This is not the unavailable design/design-system artifact validator.');
+console.log('Design source checks passed: 70 pages, 14 authentic localized screenshots, full format coverage, keyboard entry, theme contrast and local assets. This is not the unavailable design/design-system artifact validator.');

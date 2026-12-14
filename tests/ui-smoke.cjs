@@ -4,7 +4,7 @@ const path = require('node:path');
 const { chromium, webkit } = require(process.env.ONEPREVIEW_PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.ONEPREVIEW_SITE_URL || 'http://127.0.0.1:8765';
 const output = process.env.ONEPREVIEW_SITE_QA_DIR || '/tmp/onepreview-site-qa';
-const locales = ['', 'zh-Hans', 'zh-Hant', 'de', 'fr', 'hi', 'id', 'ja', 'ko', 'ru', 'es-MX', 'ar'];
+const locales = ['', 'zh-Hans', 'zh-Hant', 'de', 'fr', 'hi', 'id', 'ja', 'ko', 'ru', 'es-MX', 'ar', 'pt-BR', 'tr'];
 const selectedBrowsers = (process.env.ONEPREVIEW_SITE_BROWSERS || 'chromium,webkit').split(',');
 assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)), 'Unsupported browser');
 
@@ -44,7 +44,7 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
             assert.equal(await page.locator('.nav a.active').count(), 1);
             assert.equal(await page.locator('.skip-link[href="#main-content"]').count(), 1);
             assert.equal(await page.locator('main#main-content').count(), 1);
-            assert.equal(await page.locator('.footer-languages a').count(), 12);
+            assert.equal(await page.locator('.footer-languages a').count(), 14);
             assert.equal(await page.locator('.footer-languages a[aria-current="page"]').count(), 1);
             const toolRoute = (locale ? '/' + locale : '') + '/tools/markdown-to-pdf/';
             assert.equal(await page.locator(`.nav a[href="${toolRoute}"]`).count(), 1);
@@ -98,7 +98,7 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
             }
           }
         }
-        console.log(`${name} ${variant}: 48 localized pages, layout and navigation checks passed`);
+        console.log(`${name} ${variant}: 56 localized pages, layout and navigation checks passed`);
       }
       for (const locale of locales) {
         const root = locale ? '/' + locale + '/' : '/';
@@ -132,7 +132,7 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
         await detail.locator('summary').click();
         assert.ok(await detail.locator('p').isVisible());
       }
-      console.log(name + ': all 12 interactive home demos, keyboard shortcuts and chapter disclosures passed');
+      console.log(name + ': all 14 interactive home demos, keyboard shortcuts and chapter disclosures passed');
       await page.goto(base + '/');
       for (const locale of ['', 'zh-Hans', 'ar']) {
         const root = locale ? `/${locale}/` : '/';

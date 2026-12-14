@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const site = path.resolve(__dirname, '..');
 const origin = 'https://one-preview.luopeike.com';
-const locales = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'hi', 'id', 'ru', 'es-MX', 'ar'];
+const locales = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'hi', 'id', 'ru', 'es-MX', 'ar', 'pt-BR', 'tr'];
 const prefix = locale => locale === 'en' ? '/' : `/${locale}/`;
 const pageTypes = ['', 'help', 'support', 'privacy-policy', 'tools/markdown-to-pdf/'];
 const sitemap = fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8');
@@ -30,8 +30,8 @@ function verifyVisibleAnswer(html, faq, id) {
   return question.acceptedAnswer.text;
 }
 
-assert.equal(urls.length, 60);
-assert.equal(new Set(urls).size, 60);
+assert.equal(urls.length, 70);
+assert.equal(new Set(urls).size, 70);
 assert.ok(llms.startsWith('# OnePreview\n\n> '));
 assert.ok(Buffer.byteLength(llms) < 10000, 'The content guide should remain concise');
 assert.ok(llms.includes('does not replace the built-in Files Quick Look'));
@@ -184,4 +184,4 @@ while (pending.length) {
   }
 }
 assert.equal(reachable.size, urls.length, 'Every canonical page must be reachable through ordinary HTML links');
-console.log('SEO/GEO checks passed: 60 pages, 12 locale pairs, canonical/hreflang/sitemap, product entities, visible FAQ, local links and llms.txt.');
+console.log('SEO/GEO checks passed: 70 pages, 14 locale pairs, canonical/hreflang/sitemap, product entities, visible FAQ, local links and llms.txt.');

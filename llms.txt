@@ -50,6 +50,8 @@ Product facts reviewed against app source and Fastlane metadata on 2026-11-19. C
 - [Indonesian](https://one-preview.luopeike.com/id/): Indonesian homepage.
 - [Russian](https://one-preview.luopeike.com/ru/): Russian homepage.
 - [Spanish (Mexico)](https://one-preview.luopeike.com/es-MX/): Mexican Spanish homepage.
+- [Portuguese (Brazil)](https://one-preview.luopeike.com/pt-BR/): Brazilian Portuguese.
+- [Turkish](https://one-preview.luopeike.com/tr/): Turkish.
 
 ## Localized Markdown-to-PDF tools
 
@@ -64,6 +66,8 @@ Product facts reviewed against app source and Fastlane metadata on 2026-11-19. C
 - [Indonesian converter](https://one-preview.luopeike.com/id/tools/markdown-to-pdf/): Indonesian interface and example.
 - [Russian converter](https://one-preview.luopeike.com/ru/tools/markdown-to-pdf/): Russian interface and example.
 - [Spanish (Mexico) converter](https://one-preview.luopeike.com/es-MX/tools/markdown-to-pdf/): Mexican Spanish interface and example.
+- [Portuguese (Brazil) converter](https://one-preview.luopeike.com/pt-BR/tools/markdown-to-pdf/): Brazilian Portuguese.
+- [Turkish converter](https://one-preview.luopeike.com/tr/tools/markdown-to-pdf/): Turkish.
 
 ## Optional
 
