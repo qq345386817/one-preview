@@ -102,6 +102,30 @@
       "height": 820,
       "sha256": "3adc32c154d7d735b583208b2efa7306bf16ed8cd23b03e0ee0b14ce0a388bbb",
       "interfaceDirection": "rtl"
+    },
+    {
+      "locale": "pt-BR",
+      "captureLocale": "pt-BR",
+      "file": "pt-BR.png",
+      "width": 1180,
+      "height": 820,
+      "sha256": "1225b7c856d8f7e2c5275bf59b7769676d3a862bcc7d405a9912dfb855f22dd6",
+      "capturedOn": "2026-12-14",
+      "version": "1.5.3",
+      "build": "156",
+      "executableSHA256": "73977477802d62e169669ff99cdc6465ce3778f0a5b6eb17e2b605d4bbcac29a"
+    },
+    {
+      "locale": "tr",
+      "captureLocale": "tr",
+      "file": "tr.png",
+      "width": 1180,
+      "height": 820,
+      "sha256": "7710a78879bc96b0957721c487fcf143f9c6eb453e0a783859dec92f7a8100de",
+      "capturedOn": "2026-12-14",
+      "version": "1.5.3",
+      "build": "156",
+      "executableSHA256": "73977477802d62e169669ff99cdc6465ce3778f0a5b6eb17e2b605d4bbcac29a"
     }
   ]
 }
