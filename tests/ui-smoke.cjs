@@ -29,7 +29,7 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
           knownWarnings.add(text);
         } else if (['error', 'warning'].includes(message.type())) errors.push(text);
       });
-      for (const [variant, width, height, colorScheme] of [['desktop', 1440, 1050, 'light'], ['desktop-dark', 1440, 1050, 'dark'], ['tablet', 768, 1024, 'light'], ['mobile', 390, 844, 'light'], ['mobile-dark', 390, 844, 'dark'], ['compact', 320, 740, 'light']]) {
+      for (const [variant, width, height, colorScheme] of [['desktop', 1440, 1050, 'light'], ['desktop-dark', 1440, 1050, 'dark'], ['ipad-portrait', 834, 1112, 'light'], ['tablet', 768, 1024, 'light'], ['mobile', 390, 844, 'light'], ['mobile-375', 375, 812, 'light'], ['mobile-dark', 390, 844, 'dark'], ['compact', 320, 740, 'light']]) {
         await page.setViewportSize({ width, height });
         await page.emulateMedia({ colorScheme });
         for (const locale of locales) {
@@ -54,7 +54,7 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
             assert.ok(state.width <= state.viewport + 1, route + ' overflows horizontally');
             assert.ok(state.images, route + ' has missing images');
             assert.ok(state.headingWeight <= 700, route + ' has excessive headline weight');
-            const smallTargets = await page.locator('.nav > a, .language-switch select, .language-switch button, .actions > .button, .footer-languages a, .support-card p a').evaluateAll(nodes => nodes.filter(n => n.getBoundingClientRect().height < 43).map(n => n.textContent));
+            const smallTargets = await page.locator('.brand, .nav > a, .language-switch select, .language-switch button, .actions > .button, .footer-languages a, .support-card p a, .faq-item p a').evaluateAll(nodes => nodes.filter(n => n.getBoundingClientRect().height < 43).map(n => n.textContent));
             assert.deepEqual(smallTargets, [], route + ' has undersized navigation or action targets');
             if (type === 'support' || type === 'privacy-policy') {
               const links = page.locator('main a[href^="mailto:"], .support-card p a');
@@ -86,8 +86,9 @@ assert.ok(selectedBrowsers.every(name => ['chromium', 'webkit'].includes(name)),
               }
               const studio = await page.locator('.hero-art img').evaluate(img => new URL(img.currentSrc).pathname);
               assert.equal(studio.includes('folder-studio-dark'), colorScheme === 'dark', route + ' should match the system appearance');
+              const record = previews.images.find(item => item.locale === (locale || 'en'));
               assert.equal(await page.locator('.app-screenshot').getAttribute('src'), `/images/previews/${locale || 'en'}.png?v=${previewRevision}`);
-              assert.ok((await page.locator('.preview-caption').innerText()).includes(previews.version));
+              assert.ok((await page.locator('.preview-caption').innerText()).includes(record?.version || previews.version));
               assert.ok((await page.locator('.app-screenshot').getAttribute('alt')).length > 10);
               assert.equal(await page.locator('.window-bar').count(), 0, 'Do not recreate native app chrome');
               assert.equal(await page.locator('.feature-mark').count(), 4);

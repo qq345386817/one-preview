@@ -17,8 +17,10 @@
   <link rel="alternate" hreflang="id" href="https://one-preview.luopeike.com/id/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="ru" href="https://one-preview.luopeike.com/ru/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="es-MX" href="https://one-preview.luopeike.com/es-MX/tools/markdown-to-pdf/">
+  <link rel="alternate" hreflang="es" href="https://one-preview.luopeike.com/es-MX/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="ar" href="https://one-preview.luopeike.com/ar/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="pt-BR" href="https://one-preview.luopeike.com/pt-BR/tools/markdown-to-pdf/">
+  <link rel="alternate" hreflang="pt" href="https://one-preview.luopeike.com/pt-BR/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="tr" href="https://one-preview.luopeike.com/tr/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="x-default" href="https://one-preview.luopeike.com/tools/markdown-to-pdf/">
   <link rel="describedby" type="text/plain" href="/llms.txt">
@@ -29,6 +31,15 @@
   <meta property="og:image" content="https://one-preview.luopeike.com/images/social-preview.png">
   <meta property="og:site_name" content="OnePreview">
   <meta property="og:locale" content="ar_SA">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="es_MX">
   <meta property="og:locale:alternate" content="pt_BR">
@@ -41,7 +52,7 @@
   <link rel="icon" href="/favicon/favicon-32x32.png">
   <link rel="stylesheet" href="/style/base.css?v=20261202-audit">
   <link rel="stylesheet" href="/style/markdown-report.css?v=20261202">
-  <script type="application/json" id="tool-messages">{"ready":"التقرير جاهز · صفحات A4: {count}","changed":"تغيّر المحتوى. حدّث المعاينة قبل الطباعة.","working":"جارٍ رسم المخططات وتحميل الخطوط وترتيب الصفحات…","images":"الصور المحدّدة: {count}","duplicates":"لصورتين الاسم نفسه. اختر ملفات بأسماء مختلفة.","imageSize":"اختر حتى 16 صورة، بحد أقصى 5 ميغابايت للصورة و20 ميغابايت إجمالًا.","unsupported":"اختر ملفًا نصيًا بامتداد .md أو .markdown، لا يتجاوز 500 كيلوبايت.","read":"تعذّرت قراءة الملف. اختره مرة أخرى.","encoding":"تعذّرت قراءة ترميز النص. احفظ الملف بترميز UTF-8 وحاول مجددًا.","errors":{"empty":"أدخل نص Markdown أولًا.","size":"يتجاوز المستند 500 كيلوبايت. جرّب تقريرًا أصغر.","pages":"يتجاوز التقرير 100 صفحة. قسّمه إلى تقارير أصغر.","row":"أحد صفوف الجدول أطول من صفحة. اختصره أو قسّمه.","block":"لا يمكن وضع أحد العناصر في صفحة بأمان. قسّم عناصر القوائم الطويلة أو المعادلات أو الصور وحاول مجددًا.","width":"يتجاوز المحتوى عرض الصفحة. قلّل أعمدة الجدول أو اختصر المعادلة وحاول مجددًا.","fonts":"لم يكتمل تحميل الخطوط. جرّب تحديث المعاينة.","resources":"تعذّر تحميل أحد مكوّنات التقرير. أعد تحميل الصفحة."},"labels":{"image":"الصورة غير متاحة","diagram":"تعذّر رسم المخطط؛ احتُفظ بالنص الأصلي","math":"تعذّر عرض المعادلة؛ احتُفظ بالنص الأصلي","page":"صفحة %d / %d","title":"تقرير Markdown"},"print":"اختر ورق A4 ومقياس 100%، وأوقف رؤوس المتصفّح وتذييلاته. على iPhone أو iPad، شارك PDF أو احفظه من معاينة الطباعة في النظام.","importing":"جارٍ استيراد Markdown…","selectedFile":"الملف المستورد: {name}"}</script>
+  <script type="application/json" id="tool-messages">{"ready":"التقرير جاهز · صفحات A4: {count}","changed":"تغيّر المحتوى. حدّث المعاينة قبل الطباعة.","working":"جارٍ رسم المخططات وتحميل الخطوط وترتيب الصفحات…","images":"الصور المحدّدة: {count}","duplicates":"لصورتين الاسم نفسه. اختر ملفات بأسماء مختلفة.","imageSize":"اختر حتى 16 صورة، بحد أقصى 5 ميغابايت للصورة و20 ميغابايت إجمالًا.","unsupported":"اختر ملفًا نصيًا بامتداد .md أو .markdown، لا يتجاوز 500 كيلوبايت.","read":"تعذّرت قراءة الملف. اختره مرة أخرى.","encoding":"تعذّرت قراءة ترميز النص. احفظ الملف بترميز UTF-8 وحاول مجددًا.","errors":{"empty":"أدخل نص Markdown أولًا.","size":"يتجاوز المستند 500 كيلوبايت. جرّب تقريرًا أصغر.","pages":"يتجاوز التقرير 100 صفحة. قسّمه إلى تقارير أصغر.","row":"أحد صفوف الجدول أطول من صفحة. اختصره أو قسّمه.","block":"لا يمكن وضع أحد العناصر في صفحة بأمان. قسّم عناصر القوائم الطويلة أو المعادلات أو الصور وحاول مجددًا.","width":"يتجاوز المحتوى عرض الصفحة. قلّل أعمدة الجدول أو اختصر المعادلة وحاول مجددًا.","fonts":"لم يكتمل تحميل الخطوط. جرّب تحديث المعاينة.","resources":"تعذّر تحميل أحد مكوّنات التقرير. أعد تحميل الصفحة."},"labels":{"image":"الصورة غير متاحة","diagram":"تعذّر رسم المخطط؛ احتُفظ بالنص الأصلي","math":"تعذّر عرض المعادلة؛ احتُفظ بالنص الأصلي","page":"صفحة %d / %d","title":"تقرير Markdown"},"print":"اختر ورق A4 ومقياس 100%، وأوقف رؤوس المتصفّح وتذييلاته. على iPhone أو iPad، شارك PDF أو احفظه من معاينة الطباعة في النظام.","importing":"جارٍ استيراد Markdown…","selectedFile":"الملف المستورد: {name}","imageFormat":"اختر صورًا بصيغة PNG أو JPEG أو GIF أو WebP أو BMP."}</script>
   <script src="/script/markdown-report/tool.js?v=20261202-audit" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OnePreview: تحويل Markdown إلى PDF","url":"https://one-preview.luopeike.com/ar/tools/markdown-to-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Modern web browser","inLanguage":"ar","browserRequirements":"JavaScript and browser printing enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"حوّل Markdown أو MD إلى PDF بحجم A4 مجانًا عبر الإنترنت. يدعم Mermaid ومعادلات KaTeX والجداول والشيفرة. دون حساب أو تطبيق أو رفع مستندات.","@id":"https://one-preview.luopeike.com/ar/tools/markdown-to-pdf/#application","isAccessibleForFree":true,"featureList":["مجاني دون حساب","معالجة محلية دون رفع المستندات","مخططات Mermaid ومعادلات KaTeX","صفحات A4 مع رؤوس جداول متكررة","التفاف كتل الشيفرة"]}</script>
   <script type="application/ld+json" data-seo="breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://one-preview.luopeike.com/ar/"},{"@type":"ListItem","position":2,"name":"OnePreview: تحويل Markdown إلى PDF","item":"https://one-preview.luopeike.com/ar/tools/markdown-to-pdf/"}]}</script>
@@ -62,7 +73,7 @@
       </section>
     <div class="tool-layout">
       <div class="tool-actions" role="group" aria-label="إجراءات التقرير">
-        <button class="button ghost" id="import-markdown" type="button" aria-controls="markdown-file">استيراد ملف Markdown</button><input class="visually-hidden" id="markdown-file" type="file" tabindex="-1" aria-hidden="true" aria-label="استيراد ملف Markdown" accept=".md,.markdown,text/markdown,text/plain">
+        <button class="button ghost" id="import-markdown" type="button">استيراد ملف Markdown</button><input class="visually-hidden" id="markdown-file" type="file" tabindex="-1" aria-hidden="true" aria-label="استيراد ملف Markdown" accept=".md,.markdown,text/markdown,text/plain">
         <label class="button ghost file-label" for="image-files">اختيار صور التقرير</label><input class="visually-hidden" id="image-files" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,image/bmp">
         <button class="button ghost" id="load-sample" data-sample="example.md" type="button">تجربة مثال</button>
         <span class="toolbar-spacer"></span>

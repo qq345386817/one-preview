@@ -89,11 +89,11 @@ for (const locale of locales) {
     const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
     const sitemapAlternates = [...sitemapEntries.get(origin + route)
       .matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-    assert.equal(alternates.length, locales.length + 1);
+    assert.equal(alternates.length, locales.length + 3);
     assert.equal(sitemapAlternates.length, alternates.length, `${route}: incomplete sitemap alternates`);
-    for (const target of [...locales, 'x-default']) {
-      const expected = origin + prefix(target === 'x-default' ? 'en' : target) + type;
-      assert.ok(alternates.some(m => m[1] === target && m[2] === expected));
+    for (const [target, targetLocale] of [...locales.map(l => [l, l]), ['es', 'es-MX'], ['pt', 'pt-BR'], ['x-default', 'en']]) {
+      const expected = origin + prefix(targetLocale) + type;
+      assert.ok(alternates.some(m => m[1] === target && m[2] === expected), `${route}: missing hreflang=${target}`);
       assert.ok(sitemapAlternates.some(m => m[1] === target && m[2] === expected), `${route}: missing ${target} in sitemap`);
     }
     const schemas = jsonScripts(html);

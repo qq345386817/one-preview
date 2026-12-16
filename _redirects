@@ -1,0 +1,17 @@
+/privacy /privacy-policy 301
+/en-US / 301
+/en-US/* /:splat 301
+/es /es-MX/ 301
+/es/* /es-MX/:splat 301
+/es-ES /es-MX/ 301
+/es-ES/* /es-MX/:splat 301
+/pt /pt-BR/ 301
+/pt/* /pt-BR/:splat 301
+/pt-PT /pt-BR/ 301
+/pt-PT/* /pt-BR/:splat 301
+/ar-SA /ar/ 301
+/ar-SA/* /ar/:splat 301
+/de-DE /de/ 301
+/de-DE/* /de/:splat 301
+/fr-FR /fr/ 301
+/fr-FR/* /fr/:splat 301

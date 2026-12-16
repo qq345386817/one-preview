@@ -17,8 +17,10 @@
   <link rel="alternate" hreflang="id" href="https://one-preview.luopeike.com/id/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="ru" href="https://one-preview.luopeike.com/ru/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="es-MX" href="https://one-preview.luopeike.com/es-MX/tools/markdown-to-pdf/">
+  <link rel="alternate" hreflang="es" href="https://one-preview.luopeike.com/es-MX/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="ar" href="https://one-preview.luopeike.com/ar/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="pt-BR" href="https://one-preview.luopeike.com/pt-BR/tools/markdown-to-pdf/">
+  <link rel="alternate" hreflang="pt" href="https://one-preview.luopeike.com/pt-BR/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="tr" href="https://one-preview.luopeike.com/tr/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="x-default" href="https://one-preview.luopeike.com/tools/markdown-to-pdf/">
   <link rel="describedby" type="text/plain" href="/llms.txt">
@@ -29,6 +31,15 @@
   <meta property="og:image" content="https://one-preview.luopeike.com/images/social-preview.png">
   <meta property="og:site_name" content="OnePreview">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:locale:alternate" content="es_MX">
   <meta property="og:locale:alternate" content="pt_BR">
@@ -41,7 +52,7 @@
   <link rel="icon" href="/favicon/favicon-32x32.png">
   <link rel="stylesheet" href="/style/base.css?v=20261202-audit">
   <link rel="stylesheet" href="/style/markdown-report.css?v=20261202">
-  <script type="application/json" id="tool-messages">{"ready":"Rapport prêt · Pages A4 : {count}","changed":"Contenu modifié. Actualisez l’aperçu avant d’imprimer.","working":"Rendu des diagrammes, chargement des polices et pagination…","images":"Images sélectionnées : {count}","duplicates":"Deux images ont le même nom. Choisissez des fichiers aux noms distincts.","imageSize":"Choisissez jusqu’à 16 images, de 5 Mo chacune et 20 Mo au total maximum.","unsupported":"Choisissez un fichier texte .md ou .markdown de 500 Ko maximum.","read":"Impossible de lire le fichier. Choisissez-le à nouveau.","encoding":"Encodage du texte non reconnu. Enregistrez le fichier en UTF-8 et réessayez.","errors":{"empty":"Ce document Markdown est vide.","size":"Ce document dépasse 500 Ko. Utilisez un rapport plus petit.","pages":"Ce rapport dépasse 100 pages. Divisez-le en rapports plus petits.","row":"Une ligne de tableau dépasse une page. Raccourcissez-la ou divisez-la.","block":"Un élément ne tient pas sur une page. Divisez les longues listes, formules ou images.","width":"Le contenu dépasse la largeur de la page. Réduisez les colonnes du tableau ou raccourcissez la formule.","fonts":"Les polices du rapport ne sont pas chargées. Réessayez.","resources":"Un composant du rapport n’a pas pu être chargé. Rechargez cette page."},"labels":{"image":"Image indisponible","diagram":"Diagramme non rendu ; source conservée","math":"Formule non rendue ; source conservée","page":"Page %d / %d","title":"Rapport Markdown"},"print":"Choisissez A4 et une échelle de 100 %, puis désactivez les en-têtes et pieds de page du navigateur. Sur iPhone et iPad, partagez ou enregistrez le PDF depuis l’aperçu d’impression du système.","importing":"Importation du Markdown…","selectedFile":"Fichier importé : {name}"}</script>
+  <script type="application/json" id="tool-messages">{"ready":"Rapport prêt · Pages A4 : {count}","changed":"Contenu modifié. Actualisez l’aperçu avant d’imprimer.","working":"Rendu des diagrammes, chargement des polices et pagination…","images":"Images sélectionnées : {count}","duplicates":"Deux images ont le même nom. Choisissez des fichiers aux noms distincts.","imageSize":"Choisissez jusqu’à 16 images, de 5 Mo chacune et 20 Mo au total maximum.","unsupported":"Choisissez un fichier texte .md ou .markdown de 500 Ko maximum.","read":"Impossible de lire le fichier. Choisissez-le à nouveau.","encoding":"Encodage du texte non reconnu. Enregistrez le fichier en UTF-8 et réessayez.","errors":{"empty":"Ce document Markdown est vide.","size":"Ce document dépasse 500 Ko. Utilisez un rapport plus petit.","pages":"Ce rapport dépasse 100 pages. Divisez-le en rapports plus petits.","row":"Une ligne de tableau dépasse une page. Raccourcissez-la ou divisez-la.","block":"Un élément ne tient pas sur une page. Divisez les longues listes, formules ou images.","width":"Le contenu dépasse la largeur de la page. Réduisez les colonnes du tableau ou raccourcissez la formule.","fonts":"Les polices du rapport ne sont pas chargées. Réessayez.","resources":"Un composant du rapport n’a pas pu être chargé. Rechargez cette page."},"labels":{"image":"Image indisponible","diagram":"Diagramme non rendu ; source conservée","math":"Formule non rendue ; source conservée","page":"Page %d / %d","title":"Rapport Markdown"},"print":"Choisissez A4 et une échelle de 100 %, puis désactivez les en-têtes et pieds de page du navigateur. Sur iPhone et iPad, partagez ou enregistrez le PDF depuis l’aperçu d’impression du système.","importing":"Importation du Markdown…","selectedFile":"Fichier importé : {name}","imageFormat":"Choisissez des images PNG, JPEG, GIF, WebP ou BMP."}</script>
   <script src="/script/markdown-report/tool.js?v=20261202-audit" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OnePreview Markdown en PDF","url":"https://one-preview.luopeike.com/fr/tools/markdown-to-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Navigateur web moderne","inLanguage":"fr","browserRequirements":"JavaScript et impression du navigateur activés","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convertissez gratuitement Markdown ou MD en PDF A4. Avec Mermaid, KaTeX, tableaux et code. Sans compte, application ni envoi de documents.","@id":"https://one-preview.luopeike.com/fr/tools/markdown-to-pdf/#application","isAccessibleForFree":true,"featureList":["Gratuit sans compte","Traitement local sans envoi de documents","Diagrammes Mermaid et formules KaTeX","Pagination A4 avec en-têtes de tableau répétés","Retour à la ligne des blocs de code"]}</script>
   <script type="application/ld+json" data-seo="breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://one-preview.luopeike.com/fr/"},{"@type":"ListItem","position":2,"name":"OnePreview Markdown en PDF","item":"https://one-preview.luopeike.com/fr/tools/markdown-to-pdf/"}]}</script>
@@ -62,7 +73,7 @@
       </section>
     <div class="tool-layout">
       <div class="tool-actions" role="group" aria-label="Actions du rapport">
-        <button class="button ghost" id="import-markdown" type="button" aria-controls="markdown-file">Importer un fichier Markdown</button><input class="visually-hidden" id="markdown-file" type="file" tabindex="-1" aria-hidden="true" aria-label="Importer un fichier Markdown" accept=".md,.markdown,text/markdown,text/plain">
+        <button class="button ghost" id="import-markdown" type="button">Importer un fichier Markdown</button><input class="visually-hidden" id="markdown-file" type="file" tabindex="-1" aria-hidden="true" aria-label="Importer un fichier Markdown" accept=".md,.markdown,text/markdown,text/plain">
         <label class="button ghost file-label" for="image-files">Choisir les images</label><input class="visually-hidden" id="image-files" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,image/bmp">
         <button class="button ghost" id="load-sample" data-sample="example.md" type="button">Essayer un exemple</button>
         <span class="toolbar-spacer"></span>

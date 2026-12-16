@@ -52,7 +52,7 @@ for (const locale of locales) {
     assert.ok(html.includes(`href="/${prefix}tools/markdown-to-pdf/"`));
     if (file === 'index.html') {
       assert.ok(html.includes(`src="/${image}?v=${previewRevision}"`));
-      assert.ok(html.includes(`OnePreview · macOS · ${previews.version}`));
+      assert.ok(html.includes(`OnePreview · macOS · ${record.version || previews.version}`));
       assert.ok(!html.includes('class="window-bar"'));
       for (const format of ['Markdown', 'MDX', 'TextBundle', 'TextPack', 'JSON', 'JSONL', 'YAML', 'XML', 'CSV', 'TSV', 'TOML', 'ENV', 'SQLite', 'TAR.GZ']) assert.ok(html.includes(format), `${locale}: ${format}`);
     }

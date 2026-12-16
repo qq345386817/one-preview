@@ -17,8 +17,10 @@
   <link rel="alternate" hreflang="id" href="https://one-preview.luopeike.com/id/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="ru" href="https://one-preview.luopeike.com/ru/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="es-MX" href="https://one-preview.luopeike.com/es-MX/tools/markdown-to-pdf/">
+  <link rel="alternate" hreflang="es" href="https://one-preview.luopeike.com/es-MX/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="ar" href="https://one-preview.luopeike.com/ar/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="pt-BR" href="https://one-preview.luopeike.com/pt-BR/tools/markdown-to-pdf/">
+  <link rel="alternate" hreflang="pt" href="https://one-preview.luopeike.com/pt-BR/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="tr" href="https://one-preview.luopeike.com/tr/tools/markdown-to-pdf/">
   <link rel="alternate" hreflang="x-default" href="https://one-preview.luopeike.com/tools/markdown-to-pdf/">
   <link rel="describedby" type="text/plain" href="/llms.txt">
@@ -29,6 +31,15 @@
   <meta property="og:image" content="https://one-preview.luopeike.com/images/social-preview.png">
   <meta property="og:site_name" content="OnePreview">
   <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:locale:alternate" content="es_MX">
   <meta property="og:locale:alternate" content="pt_BR">
@@ -41,7 +52,7 @@
   <link rel="icon" href="/favicon/favicon-32x32.png">
   <link rel="stylesheet" href="/style/base.css?v=20261202-audit">
   <link rel="stylesheet" href="/style/markdown-report.css?v=20261202">
-  <script type="application/json" id="tool-messages">{"ready":"排版完成 · A4 页数：{count}","changed":"内容已更改，请更新预览。","working":"正在渲染图表、字体并分页…","images":"已选图片：{count}","duplicates":"图片文件名重复，请选择名称不同的文件。","imageSize":"最多选择 16 张图片，每张不超过 5 MB，总大小不超过 20 MB。","unsupported":"请选择 .md 或 .markdown 文本文件（不超过 500 KB）。","read":"无法读取文件，请重新选择。","encoding":"无法识别文件的文本编码，请保存为 UTF-8 后重试。","errors":{"empty":"请输入 Markdown 内容。","size":"文档超过 500 KB，请缩小后重试。","pages":"文档超过 100 页，请分成较小的报告。","row":"表格中有一行高于一页，请缩短或拆分该行。","block":"有一个元素无法在一页内安全显示，请拆分长列表项、公式或图片后重试。","width":"内容超过页面宽度，请减少表格列数或缩短公式后重试。","fonts":"字体未能加载，请重新生成预览。","resources":"排版组件未能加载，请刷新页面。"},"labels":{"image":"图片不可用","diagram":"流程图未能渲染，已保留原文","math":"公式未能渲染，已保留原文","page":"第 %d 页 / 共 %d 页","title":"Markdown 报告"},"print":"请选择 A4、100% 缩放，并关闭浏览器附加的页眉和页脚。iPhone / iPad 可在系统打印预览中分享或保存 PDF。","importing":"正在导入 Markdown…","selectedFile":"已导入文件：{name}"}</script>
+  <script type="application/json" id="tool-messages">{"ready":"排版完成 · A4 页数：{count}","changed":"内容已更改，请更新预览。","working":"正在渲染图表、字体并分页…","images":"已选图片：{count}","duplicates":"图片文件名重复，请选择名称不同的文件。","imageSize":"最多选择 16 张图片，每张不超过 5 MB，总大小不超过 20 MB。","unsupported":"请选择 .md 或 .markdown 文本文件（不超过 500 KB）。","read":"无法读取文件，请重新选择。","encoding":"无法识别文件的文本编码，请保存为 UTF-8 后重试。","errors":{"empty":"请输入 Markdown 内容。","size":"文档超过 500 KB，请缩小后重试。","pages":"文档超过 100 页，请分成较小的报告。","row":"表格中有一行高于一页，请缩短或拆分该行。","block":"有一个元素无法在一页内安全显示，请拆分长列表项、公式或图片后重试。","width":"内容超过页面宽度，请减少表格列数或缩短公式后重试。","fonts":"字体未能加载，请重新生成预览。","resources":"排版组件未能加载，请刷新页面。"},"labels":{"image":"图片不可用","diagram":"流程图未能渲染，已保留原文","math":"公式未能渲染，已保留原文","page":"第 %d 页 / 共 %d 页","title":"Markdown 报告"},"print":"请选择 A4、100% 缩放，并关闭浏览器附加的页眉和页脚。iPhone / iPad 可在系统打印预览中分享或保存 PDF。","importing":"正在导入 Markdown…","selectedFile":"已导入文件：{name}","imageFormat":"请选择 PNG、JPEG、GIF、WebP 或 BMP 格式的图片。"}</script>
   <script src="/script/markdown-report/tool.js?v=20261202-audit" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OnePreview Markdown 转 PDF","url":"https://one-preview.luopeike.com/zh-Hans/tools/markdown-to-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"现代网页浏览器","inLanguage":"zh-Hans","browserRequirements":"启用 JavaScript 和浏览器打印","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"免费在线将 Markdown、MD 文件排成 A4 PDF，支持 Mermaid 流程图、KaTeX 数学公式、表格分页和代码换行。无需账号、安装 App 或上传文档。","@id":"https://one-preview.luopeike.com/zh-Hans/tools/markdown-to-pdf/#application","isAccessibleForFree":true,"featureList":["免费使用，无需账号","浏览器本地处理，无需上传文档","Mermaid 流程图与 KaTeX 数学公式","A4 分页与跨页重复表头","代码块自动换行"]}</script>
   <script type="application/ld+json" data-seo="breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://one-preview.luopeike.com/zh-Hans/"},{"@type":"ListItem","position":2,"name":"OnePreview Markdown 转 PDF","item":"https://one-preview.luopeike.com/zh-Hans/tools/markdown-to-pdf/"}]}</script>
@@ -62,7 +73,7 @@
       </section>
     <div class="tool-layout">
       <div class="tool-actions" role="group" aria-label="报告操作">
-        <button class="button ghost" id="import-markdown" type="button" aria-controls="markdown-file">导入 Markdown 文件</button><input class="visually-hidden" id="markdown-file" type="file" tabindex="-1" aria-hidden="true" aria-label="导入 Markdown 文件" accept=".md,.markdown,text/markdown,text/plain">
+        <button class="button ghost" id="import-markdown" type="button">导入 Markdown 文件</button><input class="visually-hidden" id="markdown-file" type="file" tabindex="-1" aria-hidden="true" aria-label="导入 Markdown 文件" accept=".md,.markdown,text/markdown,text/plain">
         <label class="button ghost file-label" for="image-files">选择报告图片</label><input class="visually-hidden" id="image-files" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,image/bmp">
         <button class="button ghost" id="load-sample" data-sample="example.md" type="button">试用示例</button>
         <span class="toolbar-spacer"></span>

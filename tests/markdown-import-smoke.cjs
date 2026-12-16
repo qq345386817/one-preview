@@ -47,7 +47,7 @@ fs.mkdirSync(output,{recursive:true});
  assert.equal(await page.locator('#report-preview').getAttribute('data-stale'),null);
  assert.equal(await frame.locator('#report').innerText(),previousPDF);
  await page.locator('#image-files').setInputFiles({name:'invalid.txt',mimeType:'text/plain',buffer:Buffer.from('text')});
- await page.waitForFunction(t=>document.querySelector('#report-status').textContent===t,words.imageSize);
+ await page.waitForFunction(t=>document.querySelector('#report-status').textContent===t,words.imageFormat);
  assert.equal(await page.locator('#print-report').isDisabled(),false);
  assert.equal(await frame.locator('#report').innerText(),previousPDF);
  await page.evaluate(()=>{File.prototype.arrayBuffer=window.realArrayBuffer});

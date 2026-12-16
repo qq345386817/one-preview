@@ -37,7 +37,7 @@ const statusIs = (page, text) => page.waitForFunction(text => document.querySele
           assert.equal(await page.locator('html').getAttribute('lang'), locale);
           assert.equal(await page.locator('h1').count(), 1);
           const words = await page.locator('#tool-messages').evaluate(e => JSON.parse(e.textContent));
-          assert.deepEqual(Object.keys(words).sort(), ['ready', 'changed', 'working', 'images', 'duplicates', 'imageSize', 'unsupported', 'read', 'encoding', 'errors', 'labels', 'print', 'importing', 'selectedFile'].sort());
+          assert.deepEqual(Object.keys(words).sort(), ['ready', 'changed', 'working', 'images', 'duplicates', 'imageSize', 'imageFormat', 'unsupported', 'read', 'encoding', 'errors', 'labels', 'print', 'importing', 'selectedFile'].sort());
           assert.ok(words.selectedFile.includes('{name}') && words.importing.length > 5);
           assert.equal(await page.locator('#import-markdown').getAttribute('type'), 'button');
           assert.equal(await page.locator('#markdown-file').getAttribute('tabindex'), '-1');
