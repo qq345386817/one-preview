@@ -136,7 +136,7 @@
       if (new Set(files.map(f => f.name)).size !== files.length) throw new Error(words.duplicates);
       const next = {};
       for (const file of files) {
-        if (!/^image\/(png|jpeg|gif|webp|bmp)$/.test(file.type)) throw new Error(words.imageSize);
+        if (!/^image\/(png|jpeg|gif|webp|bmp)$/.test(file.type)) throw new Error(words.imageFormat || words.imageSize);
         next[file.name] = await new Promise((resolve, reject) => {
           const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file);
         });
@@ -150,9 +150,14 @@
   clearImages.addEventListener("click", () => {
     assets = {}; clearImages.disabled = true; document.getElementById("asset-count").textContent = ""; invalidate();
   });
-  async function sample() {
+  async function sample(isInitial = false) {
     if (busy) return;
-    invalidate();
+    if (isInitial) {
+      revision++; printButton.disabled = true;
+      showStatus("working", words.working);
+    } else {
+      invalidate();
+    }
     const request = revision;
     try {
       const response = await fetch(document.getElementById("load-sample").dataset.sample);
@@ -161,10 +166,15 @@
       source.value = text; assets = {}; clearImages.disabled = true; documentTitle = undefined;
       fileName.textContent = ""; fileName.hidden = true;
       document.getElementById("asset-count").textContent = "";
-      invalidate(); await render();
+      if (isInitial) {
+        revision++;
+      } else {
+        invalidate();
+      }
+      await render();
     } catch (error) { if (request === revision) showStatus("error", error.message || words.read); }
   }
-  document.getElementById("load-sample").addEventListener("click", sample);
+  document.getElementById("load-sample").addEventListener("click", () => sample(false));
   new ResizeObserver(fit).observe(document.getElementById("report-preview"));
-  sample();
+  sample(true);
 })();

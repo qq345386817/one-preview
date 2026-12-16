@@ -41,12 +41,35 @@
       if (block && !marked.has(block)) { block.classList.add("report-arabic-text"); marked.add(block); }
     }
   }
+  function stripFrontmatter(source) {
+    const match = source.match(/^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/);
+    if (!match) return source;
+    const remainder = source.slice(match[0].length);
+    return remainder.trim() ? remainder : source;
+  }
+  function transformAlerts(root) {
+    const labels = { NOTE: "Note", TIP: "Tip", IMPORTANT: "Important", WARNING: "Warning", CAUTION: "Caution" };
+    for (const bq of [...root.querySelectorAll("blockquote")]) {
+      const firstP = bq.querySelector(":scope > p");
+      if (!firstP) continue;
+      const match = firstP.innerHTML.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:<br\s*\/?>|\r?\n|\s+)?/i);
+      if (!match) continue;
+      const key = match[1].toUpperCase();
+      firstP.innerHTML = firstP.innerHTML.slice(match[0].length);
+      if (!firstP.textContent.trim() && !firstP.querySelector("img, input, code, svg")) firstP.remove();
+      const title = element("p", "report-alert-title");
+      title.append(element("strong", "", labels[key] || key));
+      bq.className = `report-alert report-alert-${key.toLowerCase()}`;
+      bq.prepend(title);
+    }
+  }
   async function prepare(source, options, labels, warnings) {
     if (!global.marked || !global.DOMPurify) fail("resources");
     const renderer = new global.marked.Renderer();
     // Keep Markdown images inert until explicit user-selected resources have been resolved.
     renderer.image = (href, title, text) => `<img data-report-src="${escape(href)}" alt="${escape(text)}">`;
-    const fragment = global.DOMPurify.sanitize(global.marked.parse(source, { gfm: true, breaks: false, renderer }), {
+    const bodySource = stripFrontmatter(source);
+    const fragment = global.DOMPurify.sanitize(global.marked.parse(bodySource, { gfm: true, breaks: false, renderer }), {
       RETURN_DOM_FRAGMENT: true,
       ALLOWED_TAGS: ["h1", "h2", "h3", "h4", "h5", "h6", "p", "br", "hr", "blockquote", "ul", "ol", "li", "a", "strong", "em", "del", "s", "code", "pre", "table", "thead", "tbody", "tr", "th", "td", "img", "input"],
       ALLOWED_ATTR: ["href", "alt", "title", "class", "start", "type", "checked", "disabled", "data-report-src"],
@@ -65,6 +88,7 @@
       const language = node.tagName === "CODE" && node.className.match(/(?:^|\s)language-([\w+-]+)/);
       node.className = language ? `language-${language[1]}` : "";
     }
+    transformAlerts(root);
     for (const link of root.querySelectorAll("a")) {
       if (!/^(?:https?:|mailto:|#)/i.test(link.getAttribute("href") || "")) link.removeAttribute("href");
       link.target = "_blank"; link.rel = "noopener noreferrer";

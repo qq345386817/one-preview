@@ -29,6 +29,19 @@ li { margin-bottom: 1mm; }
 li:has(> input[type="checkbox"], > p > input[type="checkbox"]) { list-style: none; }
 a { color: #075bb5; text-decoration: underline; }
 blockquote { border-inline-start: 3px solid #8cb9ec; margin-inline-start: 0; padding-inline-start: 4mm; color: #45596d; }
+blockquote.report-alert { padding: 2.5mm 3.5mm; border-radius: 3px; color: #182332; background: #f4f8fd; border-inline-start-width: 3.5px; }
+blockquote.report-alert > p:last-child { margin-bottom: 0; }
+.report-alert-title { margin-bottom: 1.2mm; font-size: 9.5pt; letter-spacing: 0.01em; }
+.report-alert-note { border-inline-start-color: #0969da; background: #f3f8ff; }
+.report-alert-note .report-alert-title { color: #075bb5; }
+.report-alert-tip { border-inline-start-color: #1a7f37; background: #f2fbf5; }
+.report-alert-tip .report-alert-title { color: #15692d; }
+.report-alert-important { border-inline-start-color: #8250df; background: #f8f4ff; }
+.report-alert-important .report-alert-title { color: #6b3ec7; }
+.report-alert-warning { border-inline-start-color: #9a6700; background: #fffaf0; }
+.report-alert-warning .report-alert-title { color: #825600; }
+.report-alert-caution { border-inline-start-color: #cf222e; background: #fff5f5; }
+.report-alert-caution .report-alert-title { color: #b51b26; }
 pre { padding: 3mm; background: #f1f5fa; border: 1px solid #dce4ed; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; font: 9pt/1.5 Menlo, "OnePreview Arabic", Consolas, monospace; color: #182332; }
 code { font-family: Menlo, "OnePreview Arabic", Consolas, monospace; font-size: 0.88em; }
 pre, code, .katex { direction: ltr; unicode-bidi: isolate; text-align: left; }
